@@ -1,29 +1,41 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public static class QuestionStorage
 {
-    private static readonly string FilePath = Path.Combine(
-        Application.persistentDataPath,
-        "questions.json"
-    );
+    private const string AddressableKey = "questions.json";
 
     public static async UniTask<List<Question>> LoadAsync()
     {
-        if (!File.Exists(FilePath))
-        {
-            Debug.LogWarning($"File not found: {FilePath}");
-            return new List<Question>();
-        }
+        AsyncOperationHandle<TextAsset> handle = default;
 
         try
         {
+            handle = Addressables.LoadAssetAsync<TextAsset>(AddressableKey);
+            await handle.ToUniTask();
+
+            if (handle.Status != AsyncOperationStatus.Succeeded)
+            {
+                Debug.LogWarning($"Failed to load addressable: {AddressableKey}");
+                return new List<Question>();
+            }
+
+            TextAsset jsonFile = handle.Result;
+
+            if (jsonFile == null)
+            {
+                Debug.LogWarning($"Addressable asset is null: {AddressableKey}");
+                return new List<Question>();
+            }
+
+            string json = jsonFile.text;
+
             await UniTask.SwitchToThreadPool();
 
-            string json = await File.ReadAllTextAsync(FilePath);
             var wrapper = JsonUtility.FromJson<QuestionListWrapper>(json);
 
             await UniTask.SwitchToMainThread();
@@ -34,6 +46,13 @@ public static class QuestionStorage
         {
             Debug.LogError($"Error loading questions: {ex.Message}");
             return new List<Question>();
+        }
+        finally
+        {
+            if (handle.IsValid())
+            {
+                Addressables.Release(handle);
+            }
         }
     }
 }
