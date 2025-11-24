@@ -28,7 +28,7 @@ public class LevelManager
 
             if (currentLevel > maxLevel)
             {
-                Debug.Log("<color=green>YOU WON!<color>");
+                Debug.Log($"<color=green>YOU WON!</color>");
                 return;
             }
 

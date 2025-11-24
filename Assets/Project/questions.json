@@ -13,6 +13,69 @@
       "wrongAnswers": ["5", "6", "8"]
     },
     {
+      "questionContent": "What is the capital of Italy?",
+      "difficulty": 1,
+      "correctAnswer": "Rome",
+      "wrongAnswers": ["Milan", "Venice", "Florence"]
+    },
+    {
+      "questionContent": "How many hours are in a day?",
+      "difficulty": 1,
+      "correctAnswer": "24",
+      "wrongAnswers": ["12", "48", "36"]
+    },
+    {
+      "questionContent": "What is the largest planet in our solar system?",
+      "difficulty": 1,
+      "correctAnswer": "Jupiter",
+      "wrongAnswers": ["Saturn", "Neptune", "Earth"]
+    },
+    {
+      "questionContent": "Which ocean is the smallest?",
+      "difficulty": 1,
+      "correctAnswer": "Arctic Ocean",
+      "wrongAnswers": ["Indian Ocean", "Atlantic Ocean", "Southern Ocean"]
+    },
+    {
+      "questionContent": "What do you call a baby dog?",
+      "difficulty": 1,
+      "correctAnswer": "Puppy",
+      "wrongAnswers": ["Kitten", "Calf", "Cub"]
+    },
+    {
+      "questionContent": "How many sides does a triangle have?",
+      "difficulty": 1,
+      "correctAnswer": "3",
+      "wrongAnswers": ["4", "5", "6"]
+    },
+    {
+      "questionContent": "What is the freezing point of water in Celsius?",
+      "difficulty": 1,
+      "correctAnswer": "0",
+      "wrongAnswers": ["32", "100", "-10"]
+    },
+    {
+      "questionContent": "Which planet is closest to the Sun?",
+      "difficulty": 1,
+      "correctAnswer": "Mercury",
+      "wrongAnswers": ["Venus", "Earth", "Mars"]
+    },
+    {
+      "questionContent": "What language is spoken in Brazil?",
+      "difficulty": 1,
+      "correctAnswer": "Portuguese",
+      "wrongAnswers": ["Spanish", "English", "French"]
+    },
+    {
+      "questionContent": "How many months have 31 days?",
+      "difficulty": 1,
+      "correctAnswer": "7",
+      "wrongAnswers": ["6", "8", "5"]
+    },
+
+
+
+    {
       "questionContent": "Which planet is known as the Red Planet?",
       "difficulty": 2,
       "correctAnswer": "Mars",
@@ -24,6 +87,69 @@
       "correctAnswer": "Leonardo da Vinci",
       "wrongAnswers": ["Michelangelo", "Raphael", "Vincent van Gogh"]
     },
+    {
+      "questionContent": "What is the capital of Canada?",
+      "difficulty": 2,
+      "correctAnswer": "Ottawa",
+      "wrongAnswers": ["Toronto", "Montreal", "Vancouver"]
+    },
+    {
+      "questionContent": "Who wrote Harry Potter?",
+      "difficulty": 2,
+      "correctAnswer": "J.K. Rowling",
+      "wrongAnswers": ["J.R.R. Tolkien", "C.S. Lewis", "Roald Dahl"]
+    },
+    {
+      "questionContent": "What is the hardest natural substance on Earth?",
+      "difficulty": 2,
+      "correctAnswer": "Diamond",
+      "wrongAnswers": ["Gold", "Iron", "Titanium"]
+    },
+    {
+      "questionContent": "Which country gifted the Statue of Liberty to the United States?",
+      "difficulty": 2,
+      "correctAnswer": "France",
+      "wrongAnswers": ["England", "Spain", "Italy"]
+    },
+    {
+      "questionContent": "What is the main ingredient in guacamole?",
+      "difficulty": 2,
+      "correctAnswer": "Avocado",
+      "wrongAnswers": ["Tomato", "Pepper", "Onion"]
+    },
+    {
+      "questionContent": "How many strings does a standard guitar have?",
+      "difficulty": 2,
+      "correctAnswer": "6",
+      "wrongAnswers": ["4", "5", "7"]
+    },
+    {
+      "questionContent": "What is the longest river in the world?",
+      "difficulty": 2,
+      "correctAnswer": "Nile",
+      "wrongAnswers": ["Amazon", "Mississippi", "Yangtze"]
+    },
+    {
+      "questionContent": "Which famous scientist developed the theory of relativity?",
+      "difficulty": 2,
+      "correctAnswer": "Albert Einstein",
+      "wrongAnswers": ["Isaac Newton", "Nikola Tesla", "Stephen Hawking"]
+    },
+    {
+      "questionContent": "What is the smallest continent by land area?",
+      "difficulty": 2,
+      "correctAnswer": "Australia",
+      "wrongAnswers": ["Europe", "Antarctica", "South America"]
+    },
+    {
+      "questionContent": "In which city would you find the Colosseum?",
+      "difficulty": 2,
+      "correctAnswer": "Rome",
+      "wrongAnswers": ["Athens", "Paris", "Madrid"]
+    },
+
+
+
     {
       "questionContent": "What is the chemical symbol for gold?",
       "difficulty": 3,
@@ -37,6 +163,69 @@
       "wrongAnswers": ["1944", "1946", "1943"]
     },
     {
+      "questionContent": "What is the chemical symbol for silver?",
+      "difficulty": 3,
+      "correctAnswer": "Ag",
+      "wrongAnswers": ["Si", "Sv", "Sr"]
+    },
+    {
+      "questionContent": "Who was the first President of the United States?",
+      "difficulty": 3,
+      "correctAnswer": "George Washington",
+      "wrongAnswers": ["Thomas Jefferson", "Abraham Lincoln", "John Adams"]
+    },
+    {
+      "questionContent": "What is the speed of light in a vacuum?",
+      "difficulty": 3,
+      "correctAnswer": "299,792 km/s",
+      "wrongAnswers": ["152,467 km/s", "513,679 km/s", "441,032 km/s"]
+    },
+    {
+      "questionContent": "In which year did the Titanic sink?",
+      "difficulty": 3,
+      "correctAnswer": "1912",
+      "wrongAnswers": ["1893", "1918", "1925"]
+    },
+    {
+      "questionContent": "What is the capital of Switzerland?",
+      "difficulty": 3,
+      "correctAnswer": "Bern",
+      "wrongAnswers": ["Zurich", "Geneva", "Basel"]
+    },
+    {
+      "questionContent": "How many chambers does the human heart have?",
+      "difficulty": 3,
+      "correctAnswer": "4",
+      "wrongAnswers": ["2", "3", "5"]
+    },
+    {
+      "questionContent": "What is the largest desert in the world?",
+      "difficulty": 3,
+      "correctAnswer": "Antarctic Desert",
+      "wrongAnswers": ["Sahara", "Arabian", "Gobi"]
+    },
+    {
+      "questionContent": "Who invented the telephone?",
+      "difficulty": 3,
+      "correctAnswer": "Alexander Graham Bell",
+      "wrongAnswers": ["Thomas Edison", "Nikola Tesla", "Benjamin Franklin"]
+    },
+    {
+      "questionContent": "What is the boiling point of water in Fahrenheit?",
+      "difficulty": 3,
+      "correctAnswer": "212",
+      "wrongAnswers": ["118", "195", "234"]
+    },
+    {
+      "questionContent": "How many teeth does an adult human typically have?",
+      "difficulty": 3,
+      "correctAnswer": "32",
+      "wrongAnswers": ["28", "30", "34"]
+    },
+
+
+
+    {
       "questionContent": "What is the smallest prime number?",
       "difficulty": 4,
       "correctAnswer": "2",
@@ -49,6 +238,69 @@
       "wrongAnswers": ["Liver", "Kidney", "Spleen"]
     },
     {
+      "questionContent": "What is the only mammal capable of true flight?",
+      "difficulty": 4,
+      "correctAnswer": "Bat",
+      "wrongAnswers": ["Flying squirrel", "Sugar glider", "Flying lemur"]
+    },
+    {
+      "questionContent": "In Greek mythology, who is the god of wine?",
+      "difficulty": 4,
+      "correctAnswer": "Dionysus",
+      "wrongAnswers": ["Apollo", "Hermes", "Ares"]
+    },
+    {
+      "questionContent": "What is the term for a word that reads the same backwards and forwards?",
+      "difficulty": 4,
+      "correctAnswer": "Palindrome",
+      "wrongAnswers": ["Anagram", "Homophone", "Acronym"]
+    },
+    {
+      "questionContent": "Which Shakespeare play features the characters Rosencrantz and Guildenstern?",
+      "difficulty": 4,
+      "correctAnswer": "Hamlet",
+      "wrongAnswers": ["Macbeth", "Othello", "King Lear"]
+    },
+    {
+      "questionContent": "What type of rock is formed from cooled lava?",
+      "difficulty": 4,
+      "correctAnswer": "Igneous",
+      "wrongAnswers": ["Sedimentary", "Metamorphic", "Limestone"]
+    },
+    {
+      "questionContent": "What is the longest bone in the human body?",
+      "difficulty": 4,
+      "correctAnswer": "Femur",
+      "wrongAnswers": ["Tibia", "Humerus", "Fibula"]
+    },
+    {
+      "questionContent": "What is the capital of Mongolia?",
+      "difficulty": 4,
+      "correctAnswer": "Ulaanbaatar",
+      "wrongAnswers": ["Bishkek", "Astana", "Tashkent"]
+    },
+    {
+      "questionContent": "Which composer became deaf later in life but continued to compose music?",
+      "difficulty": 4,
+      "correctAnswer": "Ludwig van Beethoven",
+      "wrongAnswers": ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Franz Schubert"]
+    },
+    {
+      "questionContent": "In what year did the Berlin Wall fall?",
+      "difficulty": 4,
+      "correctAnswer": "1989",
+      "wrongAnswers": ["1976", "1971", "1984"]
+    },
+    {
+      "questionContent": "What is the fear of spiders called?",
+      "difficulty": 4,
+      "correctAnswer": "Arachnophobia",
+      "wrongAnswers": ["Acrophobia", "Claustrophobia", "Agoraphobia"]
+    },
+
+
+
+    {
       "questionContent": "What is the rarest naturally occurring element on Earth?",
       "difficulty": 5,
       "correctAnswer": "Astatine",
@@ -59,6 +311,66 @@
       "difficulty": 5,
       "correctAnswer": "Nicolaus Copernicus",
       "wrongAnswers": ["Galileo Galilei", "Johannes Kepler", "Isaac Newton"]
+    },
+    {
+      "questionContent": "What is the name of the brightest star in the night sky?",
+      "difficulty": 5,
+      "correctAnswer": "Sirius",
+      "wrongAnswers": ["Betelgeuse", "Rigel", "Canopus"]
+    },
+    {
+      "questionContent": "Who wrote the novel '1984'?",
+      "difficulty": 5,
+      "correctAnswer": "George Orwell",
+      "wrongAnswers": ["Aldous Huxley", "Ray Bradbury", "Kurt Vonnegut"]
+    },
+    {
+      "questionContent": "What is the only letter that doesn't appear in any U.S. state name?",
+      "difficulty": 5,
+      "correctAnswer": "Q",
+      "wrongAnswers": ["Z", "X", "J"]
+    },
+    {
+      "questionContent": "Who invented the World Wide Web?",
+      "difficulty": 5,
+      "correctAnswer": "Tim Berners-Lee",
+      "wrongAnswers": ["Bill Gates", "Steve Jobs", "Vint Cerf"]
+    },
+    {
+      "questionContent": "What is the most abundant gas in Earth's atmosphere?",
+      "difficulty": 5,
+      "correctAnswer": "Nitrogen",
+      "wrongAnswers": ["Oxygen", "Carbon dioxide", "Argon"]
+    },
+    {
+      "questionContent": "In which year did the Ottoman Empire officially end?",
+      "difficulty": 5,
+      "correctAnswer": "1922",
+      "wrongAnswers": ["1918", "1920", "1924"]
+    },
+    {
+      "questionContent": "What is the term for a group of crows?",
+      "difficulty": 5,
+      "correctAnswer": "Murder",
+      "wrongAnswers": ["Flock", "Parliament", "Conspiracy"]
+    },
+    {
+      "questionContent": "Which philosopher wrote 'Thus Spoke Zarathustra'?",
+      "difficulty": 5,
+      "correctAnswer": "Friedrich Nietzsche",
+      "wrongAnswers": ["Søren Kierkegaard", "Arthur Schopenhauer", "Immanuel Kant"]
+    },
+    {
+      "questionContent": "What is the capital of Burkina Faso?",
+      "difficulty": 5,
+      "correctAnswer": "Ouagadougou",
+      "wrongAnswers": ["Bamako", "Niamey", "Abidjan"]
+    },
+    {
+      "questionContent": "Which mathematician is known for his last theorem that remained unproven for over 350 years?",
+      "difficulty": 5,
+      "correctAnswer": "Pierre de Fermat",
+      "wrongAnswers": ["Leonhard Euler", "Carl Friedrich Gauss", "Bernhard Riemann"]
     }
   ]
 }
