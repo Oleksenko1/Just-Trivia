@@ -14,6 +14,7 @@ public class GameInitializer
     private async UniTask Start()
     {
         await questionLoader.LoadQuestionsAsync();
+        await UniTask.WaitForSeconds(1f);
 
         gameplayLoop.StartLoop();
     }

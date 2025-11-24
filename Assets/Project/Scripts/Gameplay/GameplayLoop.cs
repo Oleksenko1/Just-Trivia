@@ -4,8 +4,8 @@ using UnityEngine;
 public class GameplayLoop
 {
     [Header("Stats")]
-    private float revealDelay = 4f;
-    private float delayForNextQuestion = 2.5f;
+    private float revealDelay = 3f;
+    private float delayForNextQuestion = 2f;
 
     private QuestionLoader questionLoader;
     private AnswersManager answersManager;
@@ -18,6 +18,7 @@ public class GameplayLoop
         this.answersManager = answersManager;
 
         EventBus.Subscribe<AnswerPressed_event>(OnAnswerPressed);
+        EventBus.Subscribe<StagePassed_event>(OnStagePassed);
     }
     public void StartLoop()
     {
@@ -27,7 +28,6 @@ public class GameplayLoop
         nextQuestion_Event.question = questionLoader.GetNextQuestion(currentDifficulty);
 
         EventBus.Publish(nextQuestion_Event);
-
     }
     private void OnAnswerPressed(AnswerPressed_event e)
     {
@@ -50,6 +50,11 @@ public class GameplayLoop
         await UniTask.WaitForSeconds(delayForNextQuestion);
 
         StartLoop();
+    }
+    public void OnStagePassed(StagePassed_event e)
+    {
+        if (e.currentStage == e.stagesAmount)
+            currentDifficulty++;
     }
 }
 public enum GameState

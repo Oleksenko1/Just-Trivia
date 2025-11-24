@@ -14,6 +14,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<AnswersManager>(Lifetime.Singleton);
         builder.Register<QuestionLoader>(Lifetime.Singleton);
         builder.Register<GameInitializer>(Lifetime.Singleton);
+        builder.Register<LevelManager>(Lifetime.Singleton);
     }
     void Start()
     {
@@ -21,5 +22,6 @@ public class GameLifetimeScope : LifetimeScope
         Container.Resolve<AnswersManager>();
         Container.Resolve<QuestionLoader>();
         Container.Resolve<GameInitializer>();
+        Container.Resolve<LevelManager>();
     }
 }

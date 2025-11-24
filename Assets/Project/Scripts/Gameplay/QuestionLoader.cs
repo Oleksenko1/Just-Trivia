@@ -46,6 +46,8 @@ public class QuestionLoader
     /// <returns></returns>
     public Question GetNextQuestion(int difficulty)
     {
+        if (difficulty > questionsGrouped.Count) difficulty = questionsGrouped.Count;
+
         if (!questionsLeft.ContainsKey(difficulty) || questionsLeft[difficulty].Count == 0)
         {
             return GetRandomQuestion(difficulty);
