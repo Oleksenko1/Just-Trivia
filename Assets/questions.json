@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "questionContent": "What is the capital of France?",
+      "difficulty": 1,
+      "correctAnswer": "Paris",
+      "wrongAnswers": ["London", "Berlin", "Madrid"]
+    },
+    {
+      "questionContent": "How many continents are there on Earth?",
+      "difficulty": 1,
+      "correctAnswer": "7",
+      "wrongAnswers": ["5", "6", "8"]
+    },
+    {
+      "questionContent": "Which planet is known as the Red Planet?",
+      "difficulty": 2,
+      "correctAnswer": "Mars",
+      "wrongAnswers": ["Venus", "Jupiter", "Saturn"]
+    },
+    {
+      "questionContent": "Who painted the Mona Lisa?",
+      "difficulty": 2,
+      "correctAnswer": "Leonardo da Vinci",
+      "wrongAnswers": ["Michelangelo", "Raphael", "Vincent van Gogh"]
+    },
+    {
+      "questionContent": "What is the chemical symbol for gold?",
+      "difficulty": 3,
+      "correctAnswer": "Au",
+      "wrongAnswers": ["Go", "Gd", "Ag"]
+    },
+    {
+      "questionContent": "In which year did World War II end?",
+      "difficulty": 3,
+      "correctAnswer": "1945",
+      "wrongAnswers": ["1944", "1946", "1943"]
+    },
+    {
+      "questionContent": "What is the smallest prime number?",
+      "difficulty": 4,
+      "correctAnswer": "2",
+      "wrongAnswers": ["1", "3", "0"]
+    },
+    {
+      "questionContent": "Which organ in the human body produces insulin?",
+      "difficulty": 4,
+      "correctAnswer": "Pancreas",
+      "wrongAnswers": ["Liver", "Kidney", "Spleen"]
+    },
+    {
+      "questionContent": "What is the rarest naturally occurring element on Earth?",
+      "difficulty": 5,
+      "correctAnswer": "Astatine",
+      "wrongAnswers": ["Francium", "Promethium", "Technetium"]
+    },
+    {
+      "questionContent": "Who was the first person to prove that Earth orbits the Sun?",
+      "difficulty": 5,
+      "correctAnswer": "Nicolaus Copernicus",
+      "wrongAnswers": ["Galileo Galilei", "Johannes Kepler", "Isaac Newton"]
+    }
+  ]
+}
