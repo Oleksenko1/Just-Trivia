@@ -15,6 +15,6 @@ public class GameInitializer
     {
         await questionLoader.LoadQuestionsAsync();
 
-        gameplayLoop.Start();
+        gameplayLoop.StartLoop();
     }
 }

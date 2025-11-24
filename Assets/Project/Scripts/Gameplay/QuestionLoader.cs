@@ -31,8 +31,13 @@ public class QuestionLoader
             }
         }
 
-        questionsLeft = questionsGrouped;
-        Debug.Log("Initialization of questions is ready. Questions loaded: " + questionsLoaded.Count);
+        questionsLeft.Clear();
+        foreach (var kvp in questionsGrouped)
+        {
+            questionsLeft[kvp.Key] = new List<Question>(kvp.Value);
+        }
+
+        Debug.Log($"Initialization of questions is ready. Questions loaded: {questionsLoaded.Count}/{questionsGrouped}");
     }
     /// <summary>
     /// Returns question that wasn't asked before. If there is no questions left - returns random one
@@ -51,7 +56,7 @@ public class QuestionLoader
         int randomIndex = Random.Range(0, list.Count);
         var question = list[randomIndex];
 
-        list.RemoveAt(randomIndex);
+        questionsLeft[difficulty].RemoveAt(randomIndex);
 
         return question;
     }
@@ -64,7 +69,8 @@ public class QuestionLoader
     {
         var list = questionsGrouped[difficulty];
         int rndIndex = Random.Range(0, list.Count);
+        var question = list[rndIndex];
 
-        return list[rndIndex];
+        return question;
     }
 }

@@ -26,7 +26,8 @@ public class UIAnswers : MonoBehaviour
 
         InitializeColors();
 
-        EventBus.Subscribe<NextQuestion_event>(OnNextQuestion);
+        EventBus.Subscribe<CorrectAnswer_event>(OnCorrectAnswer);
+        EventBus.Subscribe<WrongAnswer_event>(OnWrongAnswer);
     }
     private void InitializeButtons()
     {
@@ -36,17 +37,19 @@ public class UIAnswers : MonoBehaviour
             var text = button.GetComponentInChildren<TextMeshProUGUI>();
             var effect = button.GetComponent<UIEffect>();
 
-            answerButtons.Add(id, new AnswerButton() { id = id, button = button, UiEffect = effect, text = text });
+            AnswerButton answerButton = new AnswerButton() { id = id, button = button, UiEffect = effect, text = text };
+            answerButtons.Add(id, answerButton);
+            button.onClick.AddListener(() => OnButtonPressed(answerButton));
 
             text.SetText(string.Empty);
 
             id++;
         }
     }
-    private void OnNextQuestion(NextQuestion_event e)
+    public void UpdateButtons(Question question)
     {
-        List<string> answersList = e.question.wrongAnswers;
-        answersList.Add(e.question.correctAnswer);
+        List<string> answersList = question.wrongAnswers;
+        answersList.Add(question.correctAnswer);
 
         answersList = ShuffleAnswers(answersList);
 
@@ -97,6 +100,52 @@ public class UIAnswers : MonoBehaviour
             (list[i], list[j]) = (list[j], list[i]);
         }
         return list;
+    }
+    private void OnButtonPressed(AnswerButton answerButton)
+    {
+        AnswerPressed_event answerPressed_Event = new();
+        answerPressed_Event.answerButton = answerButton;
+
+        Debug.Log($"Pressed answer '{answerButton.text.text}'");
+
+        EventBus.Publish(answerPressed_Event);
+    }
+    public void SelectButton(int buttonId)
+    {
+        var selectedBtn = answerButtons[buttonId];
+
+        selectedBtn.UiEffect.color = selectedBtnColor;
+        selectedBtn.button.interactable = false;
+
+        // Animation to other buttons
+        foreach (var answerButton in answerButtons.Values)
+        {
+            if (answerButton == selectedBtn) continue;
+
+            DOVirtual.Color(defaultBtnColor, disabledBtnColor, 0.3f, (color) =>
+            {
+                answerButton.UiEffect.color = color;
+                answerButton.button.interactable = false;
+            });
+        }
+    }
+    private void OnCorrectAnswer(CorrectAnswer_event e)
+    {
+        var answerButton = e.answerButton;
+
+        answerButton.UiEffect.color = correctBtnColor;
+    }
+    private void OnWrongAnswer(WrongAnswer_event e)
+    {
+        e.wrongButton.UiEffect.color = wrongBtnColor;
+
+        foreach (var answerButton in answerButtons.Values)
+        {
+            if (answerButton.text.text == e.correctAnswer)
+            {
+                answerButton.UiEffect.color = correctBtnColor;
+            }
+        }
     }
 }
 

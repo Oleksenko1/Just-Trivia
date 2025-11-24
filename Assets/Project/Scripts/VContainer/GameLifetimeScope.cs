@@ -1,10 +1,15 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
 public class GameLifetimeScope : LifetimeScope
 {
+    [Header("UI")]
+    [SerializeField] private UIAnswers uIAnswers;
     protected override void Configure(IContainerBuilder builder)
     {
+        builder.RegisterComponent(uIAnswers).AsSelf();
+
         builder.Register<GameplayLoop>(Lifetime.Singleton);
         builder.Register<AnswersManager>(Lifetime.Singleton);
         builder.Register<QuestionLoader>(Lifetime.Singleton);

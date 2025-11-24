@@ -1,4 +1,4 @@
 public class AnswerPressed_event
 {
-    public string answerContent;
+    public AnswerButton answerButton;
 }
