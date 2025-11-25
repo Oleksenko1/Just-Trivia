@@ -147,6 +147,11 @@ public class UIAnswers : MonoBehaviour
             }
         }
     }
+    void OnDestroy()
+    {
+        EventBus.Unsubscribe<CorrectAnswer_event>(OnCorrectAnswer);
+        EventBus.Unsubscribe<WrongAnswer_event>(OnWrongAnswer);
+    }
 }
 
 public class AnswerButton

@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public static class EventBus
 {
     private static readonly Dictionary<Type, Delegate> _eventTable = new Dictionary<Type, Delegate>();
 
-    public static void Subscribe<T>(Action<T> listener)
+    public static void Subscribe<T>(UnityAction<T> listener)
     {
         var type = typeof(T);
 
@@ -19,7 +20,7 @@ public static class EventBus
         }
     }
 
-    public static void Unsubscribe<T>(Action<T> listener)
+    public static void Unsubscribe<T>(UnityAction<T> listener)
     {
         var type = typeof(T);
 
@@ -44,7 +45,7 @@ public static class EventBus
 
         if (_eventTable.TryGetValue(type, out var existingDelegate))
         {
-            var callback = existingDelegate as Action<T>;
+            var callback = existingDelegate as UnityAction<T>;
             callback?.Invoke(publishedEvent);
         }
     }

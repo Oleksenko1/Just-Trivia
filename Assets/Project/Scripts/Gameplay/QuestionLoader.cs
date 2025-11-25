@@ -37,7 +37,7 @@ public class QuestionLoader
             questionsLeft[kvp.Key] = new List<Question>(kvp.Value);
         }
 
-        Debug.Log($"Initialization of questions is ready. Questions loaded: {questionsLoaded.Count}/{questionsGrouped}");
+        Debug.Log($"Initialization of questions is ready. Questions loaded: {questionsLoaded.Count}/{questionsGrouped.Count}");
     }
     /// <summary>
     /// Returns question that wasn't asked before. If there is no questions left - returns random one

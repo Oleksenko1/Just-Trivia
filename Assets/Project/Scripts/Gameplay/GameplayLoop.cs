@@ -9,23 +9,36 @@ public class GameplayLoop
 
     private QuestionLoader questionLoader;
     private AnswersManager answersManager;
+    private LevelManager levelManager;
     private NextQuestion_event nextQuestion_Event = new();
     private int currentDifficulty = 1;
     private GameState currentState;
-    public GameplayLoop(QuestionLoader questionLoader, AnswersManager answersManager)
+    public GameplayLoop(QuestionLoader questionLoader, AnswersManager answersManager, LevelManager levelManager)
     {
         this.questionLoader = questionLoader;
         this.answersManager = answersManager;
+        this.levelManager = levelManager;
 
         EventBus.Subscribe<AnswerPressed_event>(OnAnswerPressed);
-        EventBus.Subscribe<StagePassed_event>(OnStagePassed);
+        EventBus.Subscribe<LevelPassed_event>(OnLevelPassed);
+        EventBus.Subscribe<Gameover_event>(OnGameover);
     }
     public void StartLoop()
     {
+        if (currentState == GameState.GameOver) return;
+
         Debug.Log("Gameplay loop started");
 
+        currentDifficulty = levelManager.GetNextStageDifficulty();
+
         currentState = GameState.WaitingForAnswer;
-        nextQuestion_Event.question = questionLoader.GetNextQuestion(currentDifficulty);
+
+        if (levelManager.IsMoreLevelsLeft())
+            nextQuestion_Event.question = questionLoader.GetNextQuestion(currentDifficulty);
+        else
+            nextQuestion_Event.question = null;
+
+        Debug.Log("Current difficulty: " + currentDifficulty);
 
         EventBus.Publish(nextQuestion_Event);
     }
@@ -51,11 +64,15 @@ public class GameplayLoop
 
         StartLoop();
     }
-    public void OnStagePassed(StagePassed_event e)
+    public void OnLevelPassed(LevelPassed_event e)
     {
-        if (e.currentStage == e.stagesAmount)
-            currentDifficulty++;
+        currentDifficulty++;
     }
+    private void OnGameover(Gameover_event e)
+    {
+        currentState = GameState.GameOver;
+    }
+    public float GetRoundDelay() => delayForNextQuestion;
 }
 public enum GameState
 {

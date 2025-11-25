@@ -10,6 +10,8 @@ public class AnswersManager
     }
     private void OnNextQuestion(NextQuestion_event e)
     {
+        if (e.question == null) return;
+
         currentQuestion = e.question;
         uIAnswers.UpdateButtons(e.question);
     }

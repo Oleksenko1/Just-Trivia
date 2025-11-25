@@ -22,6 +22,8 @@ public class UIQuestionPanel : MonoBehaviour
     }
     public void OnNextQuestion(NextQuestion_event e)
     {
+        if (e.question == null) return;
+        
         // Resetting
         DOTween.Kill(panelRT);
         DOTween.Kill(questionTxt);
@@ -36,5 +38,9 @@ public class UIQuestionPanel : MonoBehaviour
             questionTxt.SetText(e.question.questionContent);
             questionTxt.DOColor(defaultTxtColor, 0.6f);
         });
+    }
+    void OnDestroy()
+    {
+        EventBus.Unsubscribe<NextQuestion_event>(OnNextQuestion);
     }
 }

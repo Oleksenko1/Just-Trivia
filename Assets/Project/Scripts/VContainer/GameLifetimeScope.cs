@@ -10,11 +10,12 @@ public class GameLifetimeScope : LifetimeScope
     {
         builder.RegisterComponent(uIAnswers).AsSelf();
 
-        builder.Register<GameplayLoop>(Lifetime.Singleton);
-        builder.Register<AnswersManager>(Lifetime.Singleton);
-        builder.Register<QuestionLoader>(Lifetime.Singleton);
-        builder.Register<GameInitializer>(Lifetime.Singleton);
-        builder.Register<LevelManager>(Lifetime.Singleton);
+        builder.Register<GameplayLoop>(Lifetime.Scoped);
+        builder.Register<AnswersManager>(Lifetime.Scoped);
+        builder.Register<QuestionLoader>(Lifetime.Scoped);
+        builder.Register<GameInitializer>(Lifetime.Scoped);
+        builder.Register<LevelManager>(Lifetime.Scoped);
+        builder.Register<GameoverManager>(Lifetime.Scoped);
     }
     void Start()
     {
@@ -23,5 +24,6 @@ public class GameLifetimeScope : LifetimeScope
         Container.Resolve<QuestionLoader>();
         Container.Resolve<GameInitializer>();
         Container.Resolve<LevelManager>();
+        Container.Resolve<GameoverManager>();
     }
 }

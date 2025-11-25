@@ -59,7 +59,7 @@ public class UILevelPanel : MonoBehaviour
         }
 
         // Settings current and next levels
-        currentLevelTxt.SetText((e.nextLevel - 1).ToString());
+        currentLevelTxt.SetText((e.currentLevel).ToString());
         nextLevelTxt.SetText(e.nextLevel.ToString());
 
         // Setting prizes
@@ -79,5 +79,10 @@ public class UILevelPanel : MonoBehaviour
             var stageUnit = Instantiate(stageUnitPf, stageUnitsParent).GetComponent<UIEffect>();
             stageUnits.Add(stageUnit);
         }
+    }
+    void OnDestroy()
+    {
+        EventBus.Unsubscribe<StagePassed_event>(OnStagePassed);
+        EventBus.Unsubscribe<LevelPassed_event>(OnLevelPassed);
     }
 }
