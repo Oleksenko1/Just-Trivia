@@ -8,7 +8,7 @@ public class GameLifetimeScope : LifetimeScope
     [SerializeField] private UIAnswers uIAnswers;
     protected override void Configure(IContainerBuilder builder)
     {
-        builder.RegisterComponent(uIAnswers).AsSelf();
+        builder.RegisterComponent(uIAnswers);
 
         builder.Register<GameplayLoop>(Lifetime.Scoped);
         builder.Register<AnswersManager>(Lifetime.Scoped);
@@ -25,5 +25,10 @@ public class GameLifetimeScope : LifetimeScope
         Container.Resolve<GameInitializer>();
         Container.Resolve<LevelManager>();
         Container.Resolve<GameoverManager>();
+    }
+    protected override void OnDestroy()
+    {
+        DisposeCore();
+        EventBus.ClearAll();
     }
 }

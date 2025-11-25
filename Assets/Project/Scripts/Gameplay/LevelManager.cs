@@ -5,9 +5,9 @@ using System.Linq;
 
 public class LevelManager
 {
-    private int stagesRequired = 2;
+    private int stagesRequired = 3;
     private int currentStage = 0;
-    private int maxLevel = 2;
+    private int maxLevel = 6;
     private int currentLevel = 0;
     private StagePassed_event stagePassed_Event = new();
     private LevelPassed_event levelPassed_Event = new();
@@ -23,12 +23,12 @@ public class LevelManager
     }
     private void OnNextQuestion(NextQuestion_event e)
     {
+        // Iterates stage and level - postfactum. When a new question forms - it iterates to match this question
         if (currentStage == stagesRequired || currentStage <= 0)
         {
             currentStage = 1;
             questionAnswered++;
             currentLevel++;
-
 
             levelPassed_Event.currentPrize = prizes[currentLevel - 1];
             levelPassed_Event.nextPrize = prizes[currentLevel];
@@ -51,7 +51,6 @@ public class LevelManager
     public int GetCurrentPrize() => prizes[currentLevel - 1];
     public int GetNextStageDifficulty()
     {
-        //return currentStage == stagesRequired - 1 || currentStage == 0 ? currentLevel + 1 : currentLevel;
         return currentStage == stagesRequired || currentLevel == 0 ? currentLevel + 1 : currentLevel;
     }
     public bool IsMoreLevelsLeft()

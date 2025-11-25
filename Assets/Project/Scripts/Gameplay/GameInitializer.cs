@@ -19,5 +19,7 @@ public class GameInitializer
         await UniTask.WaitForSeconds(1f);
 
         gameplayLoop.StartLoop();
+    
+    
     }
 }
