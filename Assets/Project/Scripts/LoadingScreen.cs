@@ -2,14 +2,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
-using UnityEngine.UIElements;
 using TMPro;
 
 public class LoadingScreen : MonoBehaviour
 {
     [SerializeField] private RectTransform progressBar;
     [SerializeField] private TextMeshProUGUI progressText;
-
+    private FirebaseManager firebaseManager;
+    private SaveService saveService;
     private float minAnchorX;
     private float maxAnchorX;
 
@@ -17,32 +17,53 @@ public class LoadingScreen : MonoBehaviour
     {
         minAnchorX = progressBar.anchorMin.x;
         maxAnchorX = progressBar.anchorMax.x;
-
         progressBar.anchorMax = new Vector2(minAnchorX, progressBar.anchorMax.y);
+
+        firebaseManager = new();
+        saveService = new();
 
         StartCoroutine(LoadGameScene());
     }
 
     private IEnumerator LoadGameScene()
     {
-        yield return new WaitForSeconds(0.5f);
+        if (firebaseManager != null)
+        {
+            firebaseManager.InitializeFirebase();
+        }
 
-        AsyncOperation operation = SceneManager.LoadSceneAsync(SceneType.Minigame.ToString());
+        while (!firebaseManager.IsReady)
+        {
+            UpdateProgress(0.25f);
+
+            if (progressText != null)
+            {
+                progressText.SetText("Initializing Firebase...");
+            }
+
+            yield return null;
+        }
+
+        if (progressText != null)
+        {
+            progressText.SetText("Loading game...");
+        }
+
+        yield return new WaitForSeconds(0.3f);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync("MiniGame");
         operation.allowSceneActivation = false;
 
         while (!operation.isDone)
         {
-            float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            float sceneProgress = Mathf.Clamp01(operation.progress / 0.9f);
+            float totalProgress = 0.5f + (sceneProgress * 0.5f);
 
-            if (progressBar != null)
-            {
-                float newMaxX = Mathf.Lerp(minAnchorX, maxAnchorX, progress);
-                progressBar.anchorMax = new Vector2(newMaxX, progressBar.anchorMax.y);
-            }
+            UpdateProgress(totalProgress);
 
             if (progressText != null)
             {
-                progressText.SetText($"Loading: {progress * 100:F0}%");
+                progressText.SetText($"Loading: {totalProgress * 100:F0}%");
             }
 
             if (operation.progress >= 0.9f)
@@ -52,6 +73,15 @@ public class LoadingScreen : MonoBehaviour
             }
 
             yield return null;
+        }
+    }
+
+    private void UpdateProgress(float progress)
+    {
+        if (progressBar != null)
+        {
+            float newMaxX = Mathf.Lerp(minAnchorX, maxAnchorX, progress);
+            progressBar.anchorMax = new Vector2(newMaxX, progressBar.anchorMax.y);
         }
     }
 }

@@ -50,6 +50,11 @@ public class SaveService
         runtimeData.moneyBalance = newValue;
         await SaveToDiskAsync(ct);
     }
+    public async UniTask SetAnswersCountAsync(int newValue, CancellationToken ct = default)
+    {
+        runtimeData.answersCountLast = newValue;
+        await SaveToDiskAsync(ct);
+    }
     public async UniTask AddMoneyAsync(int money, CancellationToken ct = default)
     {
         runtimeData.moneyBalance += money;
@@ -61,6 +66,7 @@ public class SaveService
         EventBus.Publish(moneyAdded_Event);
     }
     public string GetLastSpinTime() => runtimeData.lastSpinTime;
+    public int GetAnswersCount() => runtimeData.answersCountLast;
     public async UniTask SetLastSpinTimeAsync(string time, CancellationToken ct = default)
     {
         runtimeData.lastSpinTime = time;

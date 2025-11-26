@@ -5,7 +5,8 @@ using System.Linq;
 
 public class LevelManager
 {
-    private int stagesRequired = 3;
+    private const int DEFAULT_STAGES_REQUIRED = 3;
+    private int stagesRequired;
     private int currentStage = 0;
     private int maxLevel = 6;
     private int currentLevel = 0;
@@ -21,6 +22,11 @@ public class LevelManager
         int[] prizesArray = { 0, 1000, 3000, 7000, 16000, 40000, 100000, 130000, 160000, 190000, 210000 };
         prizes = prizesArray.ToList();
     }
+    public void Initialize(int stagesRequired)
+    {
+        this.stagesRequired = stagesRequired != 0 ? stagesRequired : DEFAULT_STAGES_REQUIRED;
+    }
+
     private void OnNextQuestion(NextQuestion_event e)
     {
         questionAnswered++;
