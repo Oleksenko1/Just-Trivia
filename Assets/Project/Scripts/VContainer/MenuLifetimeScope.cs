@@ -10,6 +10,7 @@ public class MenuLifetimeScope : LifetimeScope
     protected override void Configure(IContainerBuilder builder)
     {
         builder.RegisterComponent(uIMoneyBalance);
+        builder.RegisterComponent(fortuneWheel);
 
         builder.Register<MenuInitializer>(Lifetime.Scoped);
         builder.Register<SaveService>(Lifetime.Scoped);

@@ -1,10 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
-using System;
 using VContainer;
 using Cysharp.Threading.Tasks;
 
@@ -21,6 +21,7 @@ public class FortuneWheel : MonoBehaviour
     [Space(10)]
     [SerializeField] private Transform readyIndicator;
     [SerializeField] private TextMeshProUGUI winAmountTxt;
+    [SerializeField] private TextMeshProUGUI unlockTimer;
 
     [Header("Prizes")]
     [SerializeField] private List<int> prizeLots = new();
@@ -30,7 +31,13 @@ public class FortuneWheel : MonoBehaviour
     [SerializeField] private float alignDuration = 0.5f;
     [SerializeField] private int minRotations = 3;
     [SerializeField] private int maxRotations = 6;
+    [Space(10)]
+    [Tooltip("Delay for the next free spin in seconds")]
+    [SerializeField] private float unlockDelay = 10;
+
     [Inject] private SaveService saveService;
+
+    private bool isSpinning = false;
 
     void Awake()
     {
@@ -39,15 +46,108 @@ public class FortuneWheel : MonoBehaviour
         openBtn.onClick.AddListener(OpenPanel);
 
         winAmountTxt.SetText(string.Empty);
-
         ClosePanel();
     }
+    void OnEnable()
+    {
+        UpdateTimerAndButton();
+        StartTimerUpdate().Forget();
+    }
 
-    private void OpenPanel() => gameObject.SetActive(true);
+    public void Initialize()
+    {
+        UpdateTimerAndButton();
+    }
+
+    private void OpenPanel()
+    {
+        gameObject.SetActive(true);
+        UpdateTimerAndButton();
+    }
+
     private void ClosePanel() => gameObject.SetActive(false);
+
+    private async UniTaskVoid StartTimerUpdate()
+    {
+        while (true)
+        {
+            UpdateTimerAndButton();
+            await UniTask.Delay(TimeSpan.FromSeconds(1), cancellationToken: this.GetCancellationTokenOnDestroy());
+        }
+    }
+
+    private void UpdateTimerAndButton()
+    {
+        string lastSpinTimeStr = saveService.GetLastSpinTime();
+
+        if (string.IsNullOrEmpty(lastSpinTimeStr))
+        {
+            SetWheelReady(true);
+            return;
+        }
+
+        if (DateTime.TryParse(lastSpinTimeStr, out DateTime lastSpinTime))
+        {
+            DateTime nextAvailableTime = lastSpinTime.AddSeconds(unlockDelay);
+            TimeSpan remainingTime = nextAvailableTime - DateTime.Now;
+
+            if (remainingTime.TotalSeconds <= 0)
+            {
+                SetWheelReady(true);
+            }
+            else
+            {
+                SetWheelReady(false);
+                unlockTimer.SetText(FormatTime(remainingTime));
+            }
+        }
+        else
+        {
+            SetWheelReady(true);
+        }
+    }
+
+    private void SetWheelReady(bool ready)
+    {
+        spinBtn.interactable = ready && !isSpinning;
+        wheelImg.color = ready ? Color.white : new Color(0.25f, 0.25f, 0.25f, 1);
+        readyIndicator.gameObject.SetActive(ready);
+        unlockTimer.gameObject.SetActive(!ready);
+
+        if (ready)
+        {
+            unlockTimer.SetText(string.Empty);
+        }
+    }
+
+    private string FormatTime(TimeSpan time)
+    {
+        if (time.TotalHours >= 1)
+        {
+            return $"{(int)time.TotalHours:D2}:{time.Minutes:D2}:{time.Seconds:D2}";
+        }
+        else
+        {
+            return $"{time.Minutes:D2}:{time.Seconds:D2}";
+        }
+    }
 
     private void Spin()
     {
+        string lastSpinTimeStr = saveService.GetLastSpinTime();
+        if (!string.IsNullOrEmpty(lastSpinTimeStr))
+        {
+            if (DateTime.TryParse(lastSpinTimeStr, out DateTime lastSpinTime))
+            {
+                DateTime nextAvailableTime = lastSpinTime.AddSeconds(unlockDelay);
+                if (DateTime.Now < nextAvailableTime)
+                {
+                    return;
+                }
+            }
+        }
+
+        isSpinning = true;
         spinBtn.interactable = false;
         closeBtn.interactable = false;
 
@@ -76,8 +176,12 @@ public class FortuneWheel : MonoBehaviour
 
         saveService.AddMoneyAsync(winAmount).Forget();
 
-        spinBtn.interactable = true;
+        saveService.SetLastSpinTimeAsync(DateTime.Now.ToString("O")).Forget();
+
+        isSpinning = false;
         closeBtn.interactable = true;
+
+        UpdateTimerAndButton();
 
         // Animate win amount text
         winAmountTxt.alpha = 0;

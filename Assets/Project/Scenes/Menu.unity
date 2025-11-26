@@ -224,11 +224,13 @@ MonoBehaviour:
   openBtn: {fileID: 1278791297}
   readyIndicator: {fileID: 469402312}
   winAmountTxt: {fileID: 1892256973}
+  unlockTimer: {fileID: 637694341}
   prizeLots: a0860100e8030000c800000005000000320000003c0000000a00000010270000010000002c010000960000005a0000000f000000640000008813000014000000f4010000bc020000
   spinDuration: 4
   alignDuration: 0.5
   minRotations: 3
   maxRotations: 6
+  unlockDelay: 10
 --- !u!1 &226023019
 GameObject:
   m_ObjectHideFlags: 0
@@ -839,7 +841,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &637694340
 RectTransform:
   m_ObjectHideFlags: 0
