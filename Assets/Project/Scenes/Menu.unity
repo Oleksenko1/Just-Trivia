@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 23292599}
   - component: {fileID: 23292601}
   - component: {fileID: 23292600}
+  - component: {fileID: 23292602}
   m_Layer: 5
   m_Name: FortuneWheelPanelBack
   m_TagString: Untagged
@@ -202,6 +203,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 23292598}
   m_CullTransparentMesh: 1
+--- !u!114 &23292602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23292598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 989d20ae6bf449a468e13d27c1b75dc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  wheelRT: {fileID: 226023020}
+  wheelImg: {fileID: 226023021}
+  arrowImg: {fileID: 1186807807}
+  spinBtn: {fileID: 1668704508}
+  closeBtn: {fileID: 1185903995}
+  openBtn: {fileID: 1278791297}
+  readyIndicator: {fileID: 469402312}
+  prizeLots: a0860100e8030000c800000005000000320000003c0000000a00000010270000010000002c010000960000005a0000000f000000e80300008813000014000000f4010000bc020000
+  spinDuration: 4
 --- !u!1 &226023019
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +833,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &637694340
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1990,7 +2012,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
