@@ -23,11 +23,12 @@ public class LevelManager
     }
     private void OnNextQuestion(NextQuestion_event e)
     {
+        questionAnswered++;
+
         // Iterates stage and level - postfactum. When a new question forms - it iterates to match this question
         if (currentStage == stagesRequired || currentStage <= 0)
         {
             currentStage = 1;
-            questionAnswered++;
             currentLevel++;
 
             levelPassed_Event.currentPrize = prizes[currentLevel - 1];
