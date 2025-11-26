@@ -8,6 +8,7 @@ public class SaveService
     private const string SaveFileName = "savefile.json";
     private SaveFile runtimeData = new();
     private bool isLoaded = false;
+    private MoneyAdded_event moneyAdded_Event = new();
     private readonly SemaphoreSlim saveSemaphore = new(1);
     private string GetSavePath() => Path.Combine(Application.persistentDataPath, SaveFileName);
     public async UniTask InitAsync(CancellationToken ct = default)
@@ -54,7 +55,10 @@ public class SaveService
         runtimeData.moneyBalance += money;
         await SaveToDiskAsync(ct);
 
-        Debug.Log("Current balance: " + GetMoneyBalance());
+        moneyAdded_Event.addedAmount = money;
+        moneyAdded_Event.currentBalance = GetMoneyBalance();
+
+        EventBus.Publish(moneyAdded_Event);
     }
     public string GetLastSpinTime() => runtimeData.lastSpinTime;
     public async UniTask SetLastSpinTimeAsync(string time, CancellationToken ct = default)

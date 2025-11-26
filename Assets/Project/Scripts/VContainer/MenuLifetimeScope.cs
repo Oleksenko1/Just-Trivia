@@ -6,8 +6,11 @@ public class MenuLifetimeScope : LifetimeScope
 {
     [Header("UI")]
     [SerializeField] private FortuneWheel fortuneWheel;
+    [SerializeField] private UIMoneyBalance uIMoneyBalance;
     protected override void Configure(IContainerBuilder builder)
     {
+        builder.RegisterComponent(uIMoneyBalance);
+
         builder.Register<MenuInitializer>(Lifetime.Scoped);
         builder.Register<SaveService>(Lifetime.Scoped);
     }

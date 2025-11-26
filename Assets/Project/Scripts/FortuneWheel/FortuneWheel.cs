@@ -48,6 +48,9 @@ public class FortuneWheel : MonoBehaviour
 
     private void Spin()
     {
+        spinBtn.interactable = false;
+        closeBtn.interactable = false;
+
         wheelRT.rotation = Quaternion.Euler(Vector3.zero);
 
         int sectorIndex = UnityEngine.Random.Range(0, prizeLots.Count);
