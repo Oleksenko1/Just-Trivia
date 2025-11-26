@@ -53,6 +53,8 @@ public class SaveService
     {
         runtimeData.moneyBalance += money;
         await SaveToDiskAsync(ct);
+
+        Debug.Log("Current balance: " + GetMoneyBalance());
     }
     public string GetLastSpinTime() => runtimeData.lastSpinTime;
     public async UniTask SetLastSpinTimeAsync(string time, CancellationToken ct = default)

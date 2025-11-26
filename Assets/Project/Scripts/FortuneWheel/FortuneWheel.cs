@@ -5,6 +5,8 @@ using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
 using System;
+using VContainer;
+using Cysharp.Threading.Tasks;
 
 public class FortuneWheel : MonoBehaviour
 {
@@ -28,6 +30,7 @@ public class FortuneWheel : MonoBehaviour
     [SerializeField] private float alignDuration = 0.5f;
     [SerializeField] private int minRotations = 3;
     [SerializeField] private int maxRotations = 6;
+    [Inject] private SaveService saveService;
 
     void Awake()
     {
@@ -58,7 +61,7 @@ public class FortuneWheel : MonoBehaviour
         Sequence sequence = DOTween.Sequence();
 
         sequence.Append(wheelRT.DORotate(Vector3.forward * offsetAngle, spinDuration, RotateMode.FastBeyond360).SetEase(Ease.OutCirc));
-        sequence.Append(wheelRT.DORotate(Vector3.forward * targetAngle, 0.4f, RotateMode.Fast));
+        sequence.Append(wheelRT.DORotate(Vector3.forward * targetAngle, alignDuration, RotateMode.Fast));
         sequence.AppendCallback(() => OnSpinFinished(sectorIndex));
 
         sequence.Play();
@@ -68,7 +71,7 @@ public class FortuneWheel : MonoBehaviour
     {
         int winAmount = prizeLots[sectorIndex];
 
-        Debug.Log($"Win: {winAmount}, Sector: {sectorIndex}");
+        saveService.AddMoneyAsync(winAmount).Forget();
 
         spinBtn.interactable = true;
         closeBtn.interactable = true;
