@@ -223,8 +223,12 @@ MonoBehaviour:
   closeBtn: {fileID: 1185903995}
   openBtn: {fileID: 1278791297}
   readyIndicator: {fileID: 469402312}
-  prizeLots: a0860100e8030000c800000005000000320000003c0000000a00000010270000010000002c010000960000005a0000000f000000e80300008813000014000000f4010000bc020000
+  winAmountTxt: {fileID: 1892256973}
+  prizeLots: a0860100e8030000c800000005000000320000003c0000000a00000010270000010000002c010000960000005a0000000f000000640000008813000014000000f4010000bc020000
   spinDuration: 4
+  alignDuration: 0.5
+  minRotations: 4
+  maxRotations: 6
 --- !u!1 &226023019
 GameObject:
   m_ObjectHideFlags: 0
@@ -2082,7 +2086,7 @@ GameObject:
   - component: {fileID: 1892256974}
   - component: {fileID: 1892256973}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: WinAmountTxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

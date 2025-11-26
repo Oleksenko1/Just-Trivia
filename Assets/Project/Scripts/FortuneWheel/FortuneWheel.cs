@@ -26,8 +26,8 @@ public class FortuneWheel : MonoBehaviour
     [Header("Spin Settings")]
     [SerializeField] private float spinDuration = 4f;
     [SerializeField] private float alignDuration = 0.5f;
-    [SerializeField] private float minRotations = 4;
-    [SerializeField] private float maxRotations = 6;
+    [SerializeField] private int minRotations = 3;
+    [SerializeField] private int maxRotations = 6;
 
     void Awake()
     {
@@ -36,6 +36,8 @@ public class FortuneWheel : MonoBehaviour
         openBtn.onClick.AddListener(OpenPanel);
 
         winAmountTxt.SetText(string.Empty);
+
+        ClosePanel();
     }
 
     private void OpenPanel() => gameObject.SetActive(true);
@@ -43,34 +45,23 @@ public class FortuneWheel : MonoBehaviour
 
     private void Spin()
     {
-        spinBtn.interactable = false;
-        closeBtn.interactable = false;
+        wheelRT.rotation = Quaternion.Euler(Vector3.zero);
 
-        float randomRotation = UnityEngine.Random.Range(minRotations, maxRotations + 1) * 360f;
+        int sectorIndex = UnityEngine.Random.Range(0, prizeLots.Count);
 
-        wheelRT.DORotate(new Vector3(0, 0, wheelRT.eulerAngles.z + randomRotation), spinDuration, RotateMode.FastBeyond360)
-            .SetEase(Ease.OutCubic)
-            .OnComplete(() =>
-            {
-                // Find which sector we landed on
-                float currentAngle = wheelRT.eulerAngles.z % 360f;
-                float sectorAngle = 360f / prizeLots.Count;
-                int winningSector = Mathf.RoundToInt(currentAngle / sectorAngle);
+        float sectorAngle = 360f / prizeLots.Count;
+        float targetAngle = sectorAngle * sectorIndex + UnityEngine.Random.Range(minRotations, maxRotations + 1) * 360f;
 
-                winningSector = Math.Clamp(winningSector, 0, prizeLots.Count - 1);
+        float offsetAngle = targetAngle + UnityEngine.Random.Range(-sectorAngle, sectorAngle) / 2f;
 
-                // Calculate center of winning sector
-                float sectorCenter = winningSector * sectorAngle /*- (sectorAngle / 2f)*/;
-                float angleDifference = sectorCenter - currentAngle;
+        // Animation sequence
+        Sequence sequence = DOTween.Sequence();
 
-                // Align to sector center
-                wheelRT.DORotate(new Vector3(0, 0, wheelRT.eulerAngles.z + angleDifference), alignDuration, RotateMode.Fast)
-                    .SetEase(Ease.OutBack)
-                    .OnComplete(() =>
-                    {
-                        OnSpinFinished(winningSector);
-                    });
-            });
+        sequence.Append(wheelRT.DORotate(Vector3.forward * offsetAngle, spinDuration, RotateMode.FastBeyond360).SetEase(Ease.OutCirc));
+        sequence.Append(wheelRT.DORotate(Vector3.forward * targetAngle, 0.4f, RotateMode.Fast));
+        sequence.AppendCallback(() => OnSpinFinished(sectorIndex));
+
+        sequence.Play();
     }
 
     private void OnSpinFinished(int sectorIndex)
