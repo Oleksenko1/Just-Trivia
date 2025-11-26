@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 public class GameInitializer
 {
@@ -20,6 +21,12 @@ public class GameInitializer
         await questionLoader.LoadQuestionsAsync();
         await UniTask.WaitForSeconds(1f);
         await saveService.InitAsync();
+
+        #region DEBUG
+
+        Debug.Log("Current balance: " + saveService.GetMoneyBalance());
+
+        #endregion
 
         gameplayLoop.StartLoop();
     }
