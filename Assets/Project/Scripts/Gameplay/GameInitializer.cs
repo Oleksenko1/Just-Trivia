@@ -19,7 +19,6 @@ public class GameInitializer
         PerformanceUnlocker.Execute();
 
         await questionLoader.LoadQuestionsAsync();
-        await UniTask.WaitForSeconds(1f);
         await saveService.InitAsync();
 
         #region DEBUG

@@ -48,14 +48,13 @@ public class UIGameoverPanel : MonoBehaviour
     }
     private void OnRestartPressed()
     {
-        // TODO: Add opening of loading scene
         DisableButtons();
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
+        SceneManager.LoadScene(SceneType.LoadingScene.ToString());
     }
     private void OnMenuPressed()
     {
-        // TODO: Add transition to the menu
+        SceneManager.LoadScene(SceneType.Menu.ToString());
     }
     private void OnGameover(Gameover_event e)
     {
