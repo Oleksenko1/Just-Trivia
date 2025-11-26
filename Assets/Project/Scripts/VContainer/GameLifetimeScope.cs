@@ -16,6 +16,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<GameInitializer>(Lifetime.Scoped);
         builder.Register<LevelManager>(Lifetime.Scoped);
         builder.Register<GameoverManager>(Lifetime.Scoped);
+        builder.Register<SaveService>(Lifetime.Scoped);
     }
     void Start()
     {
@@ -25,6 +26,7 @@ public class GameLifetimeScope : LifetimeScope
         Container.Resolve<GameInitializer>();
         Container.Resolve<LevelManager>();
         Container.Resolve<GameoverManager>();
+        Container.Resolve<SaveService>();
     }
     protected override void OnDestroy()
     {
