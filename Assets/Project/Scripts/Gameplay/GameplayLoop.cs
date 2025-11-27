@@ -1,10 +1,11 @@
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
 
 public class GameplayLoop
 {
     [Header("Stats")]
-    private float revealDelay = 3f;
+    private float revealDelay = 4.5f;
     private float delayForNextQuestion = 2f;
 
     private QuestionLoader questionLoader;
@@ -45,6 +46,9 @@ public class GameplayLoop
     private void OnAnswerPressed(AnswerPressed_event e)
     {
         OnAnswerPressedAsync(e).Forget();
+
+        DOVirtual.DelayedCall(0.4f, () =>
+            EventBus.Publish(new PlaySFX_event { sfxType = SFXType.DramaticReveal }));
     }
     public async UniTask OnAnswerPressedAsync(AnswerPressed_event e)
     {

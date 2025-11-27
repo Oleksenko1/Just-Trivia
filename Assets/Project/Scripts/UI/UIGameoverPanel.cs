@@ -48,12 +48,16 @@ public class UIGameoverPanel : MonoBehaviour
     }
     private void OnRestartPressed()
     {
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.DefaultBtnClick });
+
         DisableButtons();
 
         SceneManager.LoadScene(SceneType.LoadingScene.ToString());
     }
     private void OnMenuPressed()
     {
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.DefaultBtnClick });
+
         SceneManager.LoadScene(SceneType.Menu.ToString());
     }
     private void OnGameover(Gameover_event e)
@@ -71,6 +75,8 @@ public class UIGameoverPanel : MonoBehaviour
         // Animation if player won
         if (e.isWin)
         {
+            EventBus.Publish(new PlaySFX_event { sfxType = SFXType.Win });
+
             ribbonRT.localScale = new Vector3(0, 0, 1);
             prizeAmountRT.localScale = Vector3.zero;
             prizeAmountTxt.alpha = 1;
@@ -96,6 +102,8 @@ public class UIGameoverPanel : MonoBehaviour
         // Animation if player lost
         else
         {
+            EventBus.Publish(new PlaySFX_event { sfxType = SFXType.Loose });
+
             ribbonRT.localScale = new Vector3(1, 0, 1);
 
             gameObject.SetActive(true);

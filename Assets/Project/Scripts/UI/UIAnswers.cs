@@ -108,6 +108,8 @@ public class UIAnswers : MonoBehaviour
 
         Debug.Log($"Pressed answer '{answerButton.text.text}'");
 
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.ChoiceMade });
+
         EventBus.Publish(answerPressed_Event);
     }
     public void SelectButton(int buttonId)
@@ -134,6 +136,9 @@ public class UIAnswers : MonoBehaviour
         var answerButton = e.answerButton;
 
         answerButton.UiEffect.color = correctBtnColor;
+
+        
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.CorrectAnswer });
     }
     private void OnWrongAnswer(WrongAnswer_event e)
     {
@@ -146,6 +151,8 @@ public class UIAnswers : MonoBehaviour
                 answerButton.UiEffect.color = correctBtnColor;
             }
         }
+        
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.WrongAnswer });
     }
     void OnDestroy()
     {
