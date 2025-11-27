@@ -39,6 +39,7 @@ public class FortuneWheel : MonoBehaviour
     [Inject] private SaveService saveService;
     private float spinDuration;
     private bool isSpinning = false;
+    private bool isInitialized = false;
     private PlaySFX_event playSFX_Event = new();
     void Awake()
     {
@@ -49,15 +50,11 @@ public class FortuneWheel : MonoBehaviour
         winAmountTxt.SetText(string.Empty);
         ClosePanel();
     }
-    void OnEnable()
-    {
-        UpdateTimerAndButton();
-        StartTimerUpdate().Forget();
-    }
-
     public void Initialize()
     {
+        isInitialized = true;
         UpdateTimerAndButton();
+        StartTimerUpdate().Forget();
     }
 
     private void OpenPanel()
@@ -146,6 +143,8 @@ public class FortuneWheel : MonoBehaviour
 
     private void Spin()
     {
+        if (!isInitialized) return;
+
         string lastSpinTimeStr = saveService.GetLastSpinTime();
         if (!string.IsNullOrEmpty(lastSpinTimeStr))
         {

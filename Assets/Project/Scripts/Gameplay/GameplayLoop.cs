@@ -5,7 +5,7 @@ using UnityEngine;
 public class GameplayLoop
 {
     [Header("Stats")]
-    private float revealDelay = 4.5f;
+    private float revealDelay = 4.1f;
     private float delayForNextQuestion = 2f;
 
     private QuestionLoader questionLoader;

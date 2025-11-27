@@ -21,8 +21,8 @@ public class MenuInitializer
     }
     private async void Start()
     {
-        await saveService.InitAsync();
         await sfxManager.Initialize();
+        await saveService.InitAsync();
 
         uiMoneyBalance.Initialize(saveService.GetMoneyBalance());
 
