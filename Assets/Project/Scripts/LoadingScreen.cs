@@ -9,7 +9,6 @@ public class LoadingScreen : MonoBehaviour
     [SerializeField] private RectTransform progressBar;
     [SerializeField] private TextMeshProUGUI progressText;
     private FirebaseManager firebaseManager;
-    private SaveService saveService;
     private float minAnchorX;
     private float maxAnchorX;
 
@@ -20,7 +19,6 @@ public class LoadingScreen : MonoBehaviour
         progressBar.anchorMax = new Vector2(minAnchorX, progressBar.anchorMax.y);
 
         firebaseManager = new();
-        saveService = new();
 
         StartCoroutine(LoadGameScene());
     }

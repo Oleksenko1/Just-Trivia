@@ -17,8 +17,63 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 7ec96a314945689489958ebe4c5172c7
   m_SerializeEntries:
+  - m_GUID: 19f89c6e740e7447f9e12a8310d3e973
+    m_Address: SFX/ChoiceMade
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 349a1738cb6d2e345bcbce7574b347b9
+    m_Address: SFX/CorrectAnswer
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 448df356d61195c4bb8954cb5bc6a9a9
+    m_Address: SFX/Loose
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79180f511d89441b9aa23ccae1992fe0
+    m_Address: SFX/SpinBtn
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79e6baad2fd414b82a6d49ce1568d2e5
+    m_Address: SFX/QuestionAsked
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 835a1d6fb296f7d4bbe8ab5ae56e68cb
+    m_Address: SFX/Payout
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 91c920eb8aca2fd41bed25f03baa38d0
     m_Address: questions.json
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 936463fc5ced51c4f9e4051f898a9ec5
+    m_Address: SFX/WrongAnswer
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af879a7cb59a66c449015ef40ec78cc7
+    m_Address: SFX/FortuneWheel
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b23f437230bd952428dc90c3c097bf6c
+    m_Address: SFX/DramaticReveal
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b43d102aac6b145468dcaa94a5cccae1
+    m_Address: SFX/DefaultBtnClick
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c52eb34947acc834ca82810be24088bd
+    m_Address: SFX/Win
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
