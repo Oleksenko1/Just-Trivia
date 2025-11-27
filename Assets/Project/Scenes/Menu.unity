@@ -226,11 +226,12 @@ MonoBehaviour:
   winAmountTxt: {fileID: 1892256973}
   unlockTimer: {fileID: 637694341}
   prizeLots: a0860100e8030000c800000005000000320000003c0000000a00000010270000010000002c010000960000005a0000000f000000640000008813000014000000f4010000bc020000
-  spinDuration: 4
+  minSpinDuration: 4
+  maxSpinDuration: 8
   alignDuration: 0.5
   minRotations: 3
   maxRotations: 6
-  unlockDelay: 10
+  unlockDelay: 2
 --- !u!1 &33017835
 GameObject:
   m_ObjectHideFlags: 0

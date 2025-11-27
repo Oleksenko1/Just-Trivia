@@ -27,7 +27,8 @@ public class FortuneWheel : MonoBehaviour
     [SerializeField] private List<int> prizeLots = new();
 
     [Header("Spin Settings")]
-    [SerializeField] private float spinDuration = 4f;
+    [SerializeField] private float minSpinDuration = 5f;
+    [SerializeField] private float maxSpinDuration = 8f;
     [SerializeField] private float alignDuration = 0.5f;
     [SerializeField] private int minRotations = 3;
     [SerializeField] private int maxRotations = 6;
@@ -36,9 +37,9 @@ public class FortuneWheel : MonoBehaviour
     [SerializeField] private float unlockDelay = 10;
 
     [Inject] private SaveService saveService;
-
+    private float spinDuration;
     private bool isSpinning = false;
-
+    private PlaySFX_event playSFX_Event = new();
     void Awake()
     {
         spinBtn.onClick.AddListener(Spin);
@@ -62,10 +63,21 @@ public class FortuneWheel : MonoBehaviour
     private void OpenPanel()
     {
         gameObject.SetActive(true);
+
+        playSFX_Event.sfxType = SFXType.DefaultBtnClick;
+        EventBus.Publish(playSFX_Event);
+
         UpdateTimerAndButton();
     }
 
-    private void ClosePanel() => gameObject.SetActive(false);
+    private void ClosePanel()
+    {
+        gameObject.SetActive(false);
+
+        playSFX_Event.sfxType = SFXType.DefaultBtnClick;
+        EventBus.Publish(playSFX_Event);
+    }
+
 
     private async UniTaskVoid StartTimerUpdate()
     {
@@ -151,14 +163,35 @@ public class FortuneWheel : MonoBehaviour
         spinBtn.interactable = false;
         closeBtn.interactable = false;
 
+        spinDuration = UnityEngine.Random.Range(minSpinDuration, maxSpinDuration);
+
         wheelRT.rotation = Quaternion.Euler(Vector3.zero);
 
         int sectorIndex = UnityEngine.Random.Range(0, prizeLots.Count);
 
         float sectorAngle = 360f / prizeLots.Count;
         float targetAngle = sectorAngle * sectorIndex + UnityEngine.Random.Range(minRotations, maxRotations + 1) * 360f;
-
         float offsetAngle = targetAngle + UnityEngine.Random.Range(-sectorAngle, sectorAngle) / 2f;
+
+        float totalClicks = offsetAngle / sectorAngle;
+        int lastClick = 0;
+        float lastClickTime = 0f;
+        float minClickInterval = 0.04f;
+
+        DOVirtual.Float(0, totalClicks, spinDuration, (value) =>
+        {
+            int currentClick = Mathf.FloorToInt(value + 0.5f);
+            float currentTime = Time.time;
+
+            if (currentClick > lastClick && currentTime - lastClickTime >= minClickInterval)
+            {
+                lastClick = currentClick;
+                lastClickTime = currentTime;
+
+                playSFX_Event.sfxType = SFXType.FortuneWheel;
+                EventBus.Publish(playSFX_Event);
+            }
+        }).SetEase(Ease.OutCirc);
 
         // Animation sequence
         Sequence sequence = DOTween.Sequence();
@@ -168,6 +201,8 @@ public class FortuneWheel : MonoBehaviour
         sequence.AppendCallback(() => OnSpinFinished(sectorIndex));
 
         sequence.Play();
+
+        EventBus.Publish(new PlaySFX_event { sfxType = SFXType.SpinBtn });
     }
 
     private void OnSpinFinished(int sectorIndex)
@@ -191,5 +226,8 @@ public class FortuneWheel : MonoBehaviour
         winAmountTxt.DOFade(1f, 0.1f).SetEase(Ease.OutCubic);
         winAmountTxt.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
         DOVirtual.DelayedCall(3, () => winAmountTxt.DOFade(0f, 0.4f));
+
+        playSFX_Event.sfxType = SFXType.Payout;
+        EventBus.Publish(playSFX_Event);
     }
 }
