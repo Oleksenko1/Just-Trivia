@@ -119,7 +119,7 @@ public class FortuneWheel : MonoBehaviour
     private void SetWheelReady(bool ready)
     {
         spinBtn.interactable = ready && !isSpinning;
-        wheelImg.color = ready ? Color.white : new Color(0.25f, 0.25f, 0.25f, 1);
+        wheelImg.color = ready ? Color.white : new Color(0.35f, 0.35f, 0.35f, 1);
         readyIndicator.gameObject.SetActive(ready);
         unlockTimer.gameObject.SetActive(!ready);
 

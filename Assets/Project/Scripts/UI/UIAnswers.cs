@@ -71,7 +71,7 @@ public class UIAnswers : MonoBehaviour
         selectedBtnColor = new Color(-0.184f, 0, 0, 1); // Light orange
         correctBtnColor = new Color(0, 0, 0, 1); // Green
         wrongBtnColor = new Color(-0.273f, 0, 0, 1); // Red
-        disabledBtnColor = new Color(defaultBtnColor.r, -1, -0.238f, 1); // Grey
+        disabledBtnColor = new Color(defaultBtnColor.r, -1, 0, 1); // Grey
 
         defaultTxtColor = answerButtons[0].text.color;
         clearTxtColor = defaultTxtColor;
@@ -108,6 +108,8 @@ public class UIAnswers : MonoBehaviour
 
         Debug.Log($"Pressed answer '{answerButton.text.text}'");
 
+        answerButton.button.transform.DOPunchScale(new Vector3(-0.3f, -0.3f, 0), 0.3f, 0, 0f);
+
         EventBus.Publish(new PlaySFX_event { sfxType = SFXType.ChoiceMade });
 
         EventBus.Publish(answerPressed_Event);
@@ -137,7 +139,7 @@ public class UIAnswers : MonoBehaviour
 
         answerButton.UiEffect.color = correctBtnColor;
 
-        
+
         EventBus.Publish(new PlaySFX_event { sfxType = SFXType.CorrectAnswer });
     }
     private void OnWrongAnswer(WrongAnswer_event e)
@@ -151,7 +153,7 @@ public class UIAnswers : MonoBehaviour
                 answerButton.UiEffect.color = correctBtnColor;
             }
         }
-        
+
         EventBus.Publish(new PlaySFX_event { sfxType = SFXType.WrongAnswer });
     }
     void OnDestroy()
