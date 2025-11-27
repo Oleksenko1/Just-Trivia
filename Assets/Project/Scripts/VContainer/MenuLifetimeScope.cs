@@ -4,6 +4,7 @@ using VContainer.Unity;
 
 public class MenuLifetimeScope : LifetimeScope
 {
+    [SerializeField] private SoundPlayer soundPlayer;
     [Header("UI")]
     [SerializeField] private FortuneWheel fortuneWheel;
     [SerializeField] private UIMoneyBalance uIMoneyBalance;
@@ -18,6 +19,8 @@ public class MenuLifetimeScope : LifetimeScope
     }
     void Start()
     {
+        Container.Inject(soundPlayer);
+
         Container.Inject(fortuneWheel);
 
         Container.Resolve<MenuInitializer>();

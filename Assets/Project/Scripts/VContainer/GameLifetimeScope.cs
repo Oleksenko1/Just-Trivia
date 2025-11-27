@@ -4,6 +4,7 @@ using VContainer.Unity;
 
 public class GameLifetimeScope : LifetimeScope
 {
+    [SerializeField] private SoundPlayer soundPlayer;
     [Header("UI")]
     [SerializeField] private UIAnswers uIAnswers;
     protected override void Configure(IContainerBuilder builder)
@@ -21,6 +22,8 @@ public class GameLifetimeScope : LifetimeScope
     }
     void Start()
     {
+        Container.Inject(soundPlayer);
+
         Container.Resolve<GameplayLoop>();
         Container.Resolve<AnswersManager>();
         Container.Resolve<QuestionLoader>();
