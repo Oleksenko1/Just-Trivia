@@ -14,6 +14,7 @@ public class MenuLifetimeScope : LifetimeScope
 
         builder.Register<MenuInitializer>(Lifetime.Scoped);
         builder.Register<SaveService>(Lifetime.Scoped);
+        builder.Register<SFXManager>(Lifetime.Scoped);
     }
     void Start()
     {

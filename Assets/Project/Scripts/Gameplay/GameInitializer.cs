@@ -7,12 +7,14 @@ public class GameInitializer
     private GameplayLoop gameplayLoop;
     private SaveService saveService;
     private LevelManager levelManager;
-    public GameInitializer(QuestionLoader questionLoader, GameplayLoop gameplayLoop, SaveService saveService, LevelManager levelManager)
+    private SFXManager sfxManager;
+    public GameInitializer(QuestionLoader questionLoader, GameplayLoop gameplayLoop, SaveService saveService, LevelManager levelManager, SFXManager sfxManager)
     {
         this.questionLoader = questionLoader;
         this.gameplayLoop = gameplayLoop;
         this.saveService = saveService;
         this.levelManager = levelManager;
+        this.sfxManager = sfxManager;
 
         Start().Forget();
     }
@@ -22,6 +24,7 @@ public class GameInitializer
 
         await questionLoader.LoadQuestionsAsync();
         await saveService.InitAsync();
+        await sfxManager.Initialize();
 
         levelManager.Initialize(saveService.GetAnswersCount());
 

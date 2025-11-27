@@ -17,6 +17,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<LevelManager>(Lifetime.Scoped);
         builder.Register<GameoverManager>(Lifetime.Scoped);
         builder.Register<SaveService>(Lifetime.Scoped);
+        builder.Register<SFXManager>(Lifetime.Scoped);
     }
     void Start()
     {
