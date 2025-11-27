@@ -231,7 +231,7 @@ MonoBehaviour:
   alignDuration: 0.5
   minRotations: 3
   maxRotations: 6
-  unlockDelay: 300
+  unlockDelay: 3
 --- !u!1 &33017835
 GameObject:
   m_ObjectHideFlags: 0
